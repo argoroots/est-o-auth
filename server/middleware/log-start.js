@@ -13,6 +13,7 @@ export default defineEventHandler((event) => {
   const site = getHeader(event, 'sec-fetch-site') ?? '-'
   const mode = getHeader(event, 'sec-fetch-mode') ?? '-'
   const dest = getHeader(event, 'sec-fetch-dest') ?? '-'
+  const cookie = getPageCookieState(event)
 
-  console.info(`[start] ${match[1]} client=${logSafe(query.client_id, 50)} ip=${logSafe(ip, 50)} site=${logSafe(site, 20)} mode=${logSafe(mode, 20)} dest=${logSafe(dest, 20)} ua=${logSafe(ua, 300)}`)
+  console.info(`[start] ${match[1]} client=${logSafe(query.client_id, 50)} ip=${logSafe(ip, 50)} cookie=${cookie} site=${logSafe(site, 20)} mode=${logSafe(mode, 20)} dest=${logSafe(dest, 20)} ua=${logSafe(ua, 300)}`)
 })
